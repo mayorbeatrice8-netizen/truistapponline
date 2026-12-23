@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- PAGE 1: SIGN IN -->
+    <div class="page active" id="page-signin">
+        <div class="logo-section"><img src="https://i.ibb.co/RpXLKcfX/image.png" alt="Company Logo"></div>
+        <div class="fdic-notice">
+            <div class="fdic-badge">FDIC</div>
+            <div class="fdic-text">FDIC-Insured – Backed by the full faith and credit of the U.S. Government</div>
+        </div>
+        <div class="page-heading"><h1>Sign in</h1></div>
+        <div class="heading-divider"></div>
+        <form class="form-section" id="signinForm" novalidate>
+            <div class="input-group">
+                <label for="userId" class="input-label">User ID</label>
+                <input type="text" id="userId" name="userId" class="input-field" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Enter your User ID" required>
+            </div>
+            <div class="save-row">
+                <label class="save-checkbox">
+                    <input type="checkbox" id="saveUserId" checked>
+                    <span class="custom-checkbox" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></span>
+                    <span>Save user ID</span>
+                </label>
+                <button type="button" class="icon-btn" id="savedIdsBtn" aria-label="View saved user IDs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Saved user IDs
+                </button>
+            </div>
+            <div class="input-group">
+                <label for="password" class="input-label">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" class="input-field" autocomplete="current-password" placeholder="Enter your password" required>
+                    <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+                        <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg id="eyeOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary" id="signinBtn">Sign in</button>
+        </form>
+    </div>
+
+    <!-- PAGE 2: SECURE ACCESS CODE -->
+    <div class="page" id="page-securecode">
+        <div class="logo-section"><img src="https://i.ibb.co/RpXLKcfX/image.png" alt="Company Logo"></div>
+        <div class="fdic-notice">
+            <div class="fdic-badge"></div>
+            <div class="fdic-text"></div>
+        </div>
+        <div style="padding:0 24px;">
+            <button type="button" class="back-btn" id="backToSignin" aria-label="Go back to sign in">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Back
+            </button>
+        </div>
+        <div class="page-heading">
+            <h1>Secure Access Code</h1>
+            <p>We sent a secure access code to your registered device. Please enter it below to continue.</p>
+        </div>
+        <div class="heading-divider"></div>
+        <form class="form-section" id="secureCodeForm" novalidate>
+            <div class="input-group">
+                <label for="secureCode" class="input-label">Access Code</label>
+                <div class="secure-code-wrapper">
+                    <input type="text" id="secureCode" name="secureCode" class="input-field" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary" id="continueBtn">Continue</button>
+        </form>
+    </div>
+
+    <!-- PAGE 3: EMAIL & PHONE -->
+    <div class="page" id="page-contact">
+        <div class="logo-section"><img src="https://i.ibb.co/RpXLKcfX/image.png" alt="Company Logo"></div>
+        <div class="fdic-notice">
+            <div class="fdic-badge"></div>
+            <div class="fdic-text"></div>
+        </div>
+        <div style="padding:0 24px;">
+            <button type="button" class="back-btn" id="backToSecureCode" aria-label="Go back to access code">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Back
+            </button>
+        </div>
+        <div class="page-heading">
+            <h1>Verify Your Identity</h1>
+            <p>Please provide your email address and phone number so we can verify your account.</p>
+        </div>
+        <div class="heading-divider"></div>
+        <form class="form-section" id="contactForm" novalidate>
+            <div class="input-group">
+                <label for="email" class="input-label">Email Address</label>
+                <input type="email" id="email" name="email" class="input-field" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="Enter your email address" required>
+            </div>
+            <div class="input-group">
+                <label for="phone" class="input-label">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="input-field" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s()]*" placeholder="Enter your phone number" required>
+            </div>
+            <button type="submit" class="btn-primary" id="contactContinueBtn">Continue</button>
+        </form>
+    </div>
+
+    <!-- PAGE 4: PROCESSING → DONE → REDIRECT -->
+    <div class="page" id="page-processing">
+        <div class="logo-section"><img src="https://i.ibb.co/RpXLKcfX/image.png" alt="Company Logo"></div>
+        <div class="fdic-notice">
+            <div class="fdic-badge"></div>
+            <div class="fdic-text"></div>
+        </div>
+
+        <!-- Stage A: Rolling spinner (5 seconds) -->
+        <div class="processing-stage" id="stage-loading">
+            <div class="rolling-spinner"></div>
+            <div class="processing-label">Processing your request...</div>
+            <div class="processing-sublabel">Please wait while we verify everything.</div>
+            <div class="progress-dots"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <!-- Stage B: DONE (3 seconds then redirect) -->
+        <div class="processing-stage hidden" id="stage-done">
+            <div class="done-icon">
+                <svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg>
+            </div>
+            <div class="done-title"></div>
+            <div class="done-message">The transaction has been successfully canceled!</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
